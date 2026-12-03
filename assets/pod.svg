@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80">
+  <!-- PLACEHOLDER POD: replace this file with your own pod design (keep roughly a 3:2 shape) -->
+  <rect x="6" y="12" width="108" height="48" rx="22" fill="#FFCB05" stroke="#FFFFFF" stroke-width="3"/>
+  <rect x="24" y="20" width="72" height="20" rx="8" fill="#00274C"/>
+  <circle cx="13" cy="44" r="4" fill="#FFF4C2"/><circle cx="107" cy="44" r="4" fill="#FFF4C2"/>
+  <circle cx="32" cy="62" r="11" fill="#111" stroke="#FFFFFF" stroke-width="3"/>
+  <circle cx="88" cy="62" r="11" fill="#111" stroke="#FFFFFF" stroke-width="3"/>
+</svg>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log in · Dragonfly</title>
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="login">
+<div id="nav"></div>
+<div class="phead"><div class="wrap"><h1>Welcome back</h1><p>Log in to book rides, track your child live and manage your trips.</p></div></div>
+<div class="wrap">
+  <div class="panel auth">
+    <div class="tabs">
+      <button type="button" class="tab on" data-t="in">Log in</button>
+      <button type="button" class="tab" data-t="up">Create account</button>
+    </div>
+    <form id="fin">
+      <label class="f" for="ie">Email</label><input class="in" id="ie" type="email" autocomplete="email" required>
+      <label class="f" for="ip" style="margin-top:12px">Password</label><input class="in" id="ip" type="password" autocomplete="current-password" required>
+      <div style="display:flex;justify-content:space-between;margin-top:10px;font-size:14px">
+        <label><input type="checkbox"> Keep me logged in</label><a href="support.html#account">Forgot password?</a>
+      </div>
+      <div class="err" id="ierr"></div>
+      <button class="btn btn-blue" style="width:100%;margin-top:8px">Log in</button>
+    </form>
+    <form id="fup" class="hidden">
+      <label class="f" for="un">Parent or guardian full name</label><input class="in" id="un" autocomplete="name" required>
+      <label class="f" for="ue" style="margin-top:12px">Email</label><input class="in" id="ue" type="email" autocomplete="email" required>
+      <label class="f" for="uph" style="margin-top:12px">Mobile</label><input class="in" id="uph" type="tel" autocomplete="tel">
+      <label class="f" for="up" style="margin-top:12px">Password (8+ characters)</label><input class="in" id="up" type="password" autocomplete="new-password" minlength="8" required>
+      <label class="check"><input type="checkbox" id="uok" required> I am the parent or legal guardian of the children I will book for.</label>
+      <div class="err" id="uerr"></div>
+      <button class="btn btn-maize" style="width:100%;margin-top:8px">Create account</button>
+    </form>
+    <div class="note warn">Demo login: accounts are stored only in this browser. Don't use a real password.</div>
+  </div>
+</div>
+<div id="foot"></div>
+<script src="assets/app.js"></script>
+<script>
+  const next = new URLSearchParams(location.search).get("next");
+  const dest = next && /^[a-z]+\.html$/.test(next) ? next : "trips.html";
+  $$(".tab").forEach(b => b.onclick = () => {
+    $$(".tab").forEach(x => x.classList.toggle("on", x === b));
+    $("#fin").classList.toggle("hidden", b.dataset.t !== "in"); $("#fup").classList.toggle("hidden", b.dataset.t !== "up");
+  });
+  const accounts = () => store.get("df_accounts", {});
+  $("#fin").onsubmit = e => {
+    e.preventDefault();
+    const a = accounts()[$("#ie").value.trim().toLowerCase()];
+    if (!a || a.pw !== btoa($("#ip").value)) { $("#ierr").textContent = "Email or password is incorrect. New here? Create an account."; return; }
+    store.set("df_user", { name: a.name, email: a.email, phone: a.phone }); location.href = dest;
+  };
+  $("#fup").onsubmit = e => {
+    e.preventDefault();
+    const em = $("#ue").value.trim().toLowerCase(), all = accounts();
+    if (all[em]) { $("#uerr").textContent = "An account with this email already exists. Log in instead."; return; }
+    all[em] = { name: $("#un").value.trim(), email: em, phone: $("#uph").value.trim(), pw: btoa($("#up").value) };
+    store.set("df_accounts", all); store.set("df_user", { name: all[em].name, email: em, phone: all[em].phone }); location.href = dest;
+  };
+</script>
+</body>
+</html>

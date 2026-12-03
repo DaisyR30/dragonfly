@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My rides · Dragonfly</title>
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="trips" data-chat="1">
+<div id="nav"></div>
+<div class="phead"><div class="wrap"><h1>My rides</h1><p>Upcoming and past bookings. Cancel free of charge up to 2 hours before pickup.</p></div></div>
+<div class="wrap" style="padding:36px 24px 70px">
+  <div id="who" class="note hidden"></div>
+  <div id="list"></div>
+</div>
+<div id="foot"></div>
+<script src="assets/app.js"></script>
+<script>
+  const u = currentUser();
+  if (!u) { $("#who").classList.remove("hidden"); $("#who").innerHTML = 'You are browsing as a guest. <a href="login.html?next=trips.html">Log in</a> to see rides saved to your account. Guest bookings made in this browser are shown below.'; }
+  function draw() {
+    const all = store.get("df_trips", []);
+    const mine = all.filter(t => !u || t.owner === u.email || (!t.owner && t.email === u.email) || !t.owner);
+    if (!mine.length) { $("#list").innerHTML = '<div class="empty"><div style="font-size:48px">🛣️</div><h3>No rides yet</h3><p>Book your first ride from school to home.</p><p style="margin-top:16px"><a class="btn btn-blue" href="book.html">Book a ride</a></p></div>'; return; }
+    $("#list").innerHTML = mine.map(t => `
+      <div class="trip">
+        <div>
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><b style="font-size:18px;color:var(--blue)">${esc(t.ref)}</b>
+            <span class="st ${t.status === "Cancelled" ? "x" : ""}">${esc(t.status)}</span></div>
+          <div style="margin-top:4px"><b>${esc(t.trip)}</b> · ${esc(t.school)} ⇄ ${esc(t.home)}</div>
+          <div style="color:var(--slate);font-size:15px">${new Date(t.date + "T12:00").toDateString()}${t.repeat > 1 ? ` + ${t.repeat - 1} more school days` : ""} · ${t.times.map(esc).join(" · ")}</div>
+          <div style="color:var(--slate);font-size:15px">Riders: ${t.riders.map(esc).join(", ")} · Handover: ${esc(t.caregiver)} · ${esc(t.total)}</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          ${t.status === "Cancelled" ? "" : `<a class="btn btn-maize" href="#" onclick="alert('Demo: on ride day this opens live GPS and video.');return false;">Track live</a>
+          <button class="btn btn-line" data-cancel="${esc(t.ref)}">Cancel</button>`}
+        </div>
+      </div>`).join("");
+    $$("[data-cancel]").forEach(b => b.onclick = () => {
+      if (!confirm("Cancel booking " + b.dataset.cancel + "?")) return;
+      const all = store.get("df_trips", []); const t = all.find(x => x.ref === b.dataset.cancel); if (t) t.status = "Cancelled";
+      store.set("df_trips", all); draw();
+    });
+  }
+  draw();
+</script>
+</body>
+</html>

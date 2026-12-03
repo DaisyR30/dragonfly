@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a ride · Dragonfly</title>
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="book" data-chat="1">
+<div id="nav"></div>
+
+<div class="phead">
+  <div class="wrap">
+    <h1>Book a ride</h1>
+    <p>School to home, home to school, or both. Choose your trip, pick a time and tell us who's waiting.</p>
+    <ol class="stepper" id="stepper">
+      <li class="on">Trip</li><li>Choose time</li><li>Rider &amp; caregiver</li><li>Review &amp; pay</li>
+    </ol>
+  </div>
+</div>
+
+<div class="wrap book">
+  <main>
+    <!-- STEP 1: TRIP -->
+    <section class="panel" id="s1" style="padding:26px">
+      <h2>Where is your child going?</h2>
+      <div class="tabs" style="margin-top:14px" id="tripTabs">
+        <button type="button" class="tab on" data-trip="s2h">School → Home</button>
+        <button type="button" class="tab" data-trip="h2s">Home → School</button>
+        <button type="button" class="tab" data-trip="rt">Round trip (Home ⇄ School)</button>
+      </div>
+      <div class="grid2" style="margin-top:8px">
+        <div><label class="f" for="school">School</label><select class="in" id="school"></select></div>
+        <div><label class="f" for="home">Home or authorized drop-off address</label><input class="in" id="home" placeholder="Street, city, ZIP"><div class="err" id="e-home"></div></div>
+      </div>
+      <div class="grid3">
+        <div><label class="f" for="date">First ride date</label><input class="in" id="date" type="date"><div class="err" id="e-date"></div></div>
+        <div><label class="f" for="kids">Children</label><select class="in" id="kids"><option value="1">1 child</option><option value="2">2 children (pod has 2 seats)</option></select></div>
+        <div><label class="f" for="repeat">Repeat</label><select class="in" id="repeat">
+          <option value="1">This day only</option><option value="5">Every school day for 1 week</option><option value="20">Every school day for 4 weeks</option></select></div>
+      </div>
+      <div class="note">Dragonfly serves children aged 6–12 on mapped routes inside the school's walk zone. We'll confirm your address is on a served route.</div>
+      <div class="actions"><span></span><button class="btn btn-blue" id="to2">Find rides →</button></div>
+    </section>
+
+    <!-- STEP 2: TIMES -->
+    <section class="panel hidden" id="s2">
+      <h2>Choose your ride time</h2>
+      <p style="color:var(--slate)" id="s2sub"></p>
+      <div id="legs"></div>
+      <div class="actions"><button class="btn btn-line" data-back="1">← Back</button><button class="btn btn-blue" id="to3" disabled>Continue →</button></div>
+    </section>
+
+    <!-- STEP 3: RIDER & CAREGIVER -->
+    <section class="panel hidden" id="s3">
+      <h2>Rider and caregiver details</h2>
+      <div class="note warn hidden" id="loginNote">Have an account? <a href="login.html?next=book.html">Log in</a> to save this ride to My rides and fill your details faster.</div>
+      <div id="riders"></div>
+      <h3>Parent or guardian (account holder)</h3>
+      <div class="grid3">
+        <div><label class="f" for="pName">Full name</label><input class="in" id="pName"></div>
+        <div><label class="f" for="pEmail">Email</label><input class="in" id="pEmail" type="email"></div>
+        <div><label class="f" for="pPhone">Mobile</label><input class="in" id="pPhone" type="tel"></div>
+      </div>
+      <h3>Who will meet the pod? <span style="font-weight:500;color:var(--slate);font-size:15px">(the doors open only for this person)</span></h3>
+      <div class="grid3">
+        <div><label class="f" for="cName">Caregiver name</label><input class="in" id="cName"></div>
+        <div><label class="f" for="cRel">Relationship</label><select class="in" id="cRel"><option>Parent</option><option>Grandparent</option><option>Sitter / nanny</option><option>Other trusted adult</option></select></div>
+        <div><label class="f" for="cPin">4-digit handover PIN</label><input class="in" id="cPin" inputmode="numeric" maxlength="4" placeholder="e.g. 4821"></div>
+      </div>
+      <div class="grid2">
+        <div><label class="f" for="bName">Backup caregiver (optional)</label><input class="in" id="bName" placeholder="Used if no one is home"></div>
+        <div><label class="f" for="bPhone">Backup phone (optional)</label><input class="in" id="bPhone" type="tel"></div>
+      </div>
+      <label class="check"><input type="checkbox" id="agree"> I understand the pod will only open for the verified caregiver, and that if no one is there my child stays safely inside while we contact me and follow the backup plan.</label>
+      <div class="err" id="e3"></div>
+      <div class="actions"><button class="btn btn-line" data-back="2">← Back</button><button class="btn btn-blue" id="to4">Review →</button></div>
+    </section>
+
+    <!-- STEP 4: REVIEW & PAY -->
+    <section class="panel hidden" id="s4">
+      <h2>Review and pay</h2>
+      <div id="review"></div>
+      <h3>How would you like to pay?</h3>
+      <label class="check"><input type="radio" name="plan" value="trip" checked> <span><b>Pay per trip</b>: $13 per child per ride</span></label>
+      <label class="check"><input type="radio" name="plan" value="month"> <span><b>Monthly plan</b>: $465 per child per month, every school day included</span></label>
+      <div class="note warn">Demo: no payment is collected and no ride is actually scheduled.</div>
+      <div class="actions"><button class="btn btn-line" data-back="3">← Back</button><button class="btn btn-maize" id="confirm">Confirm booking</button></div>
+    </section>
+
+    <!-- CONFIRMATION -->
+    <section class="panel hidden conf" id="s5">
+      <div class="big">🎉</div>
+      <h2>Your ride is booked!</h2>
+      <p>Booking reference</p>
+      <div class="ref" id="refOut"></div>
+      <p style="max-width:560px;margin:0 auto;color:var(--slate)">We've sent the details to <b id="mailOut"></b>. On ride day you'll get live GPS, video and a notification the moment your child is handed over.</p>
+      <div class="actions" style="justify-content:center"><a class="btn btn-blue" href="trips.html">View my rides</a><a class="btn btn-line" href="book.html">Book another</a></div>
+    </section>
+  </main>
+
+  <aside class="summary" id="sum">
+    <h3>Your trip</h3>
+    <div class="row"><span>Trip</span><span id="sTrip">–</span></div>
+    <div class="row"><span>School</span><span id="sSchool">–</span></div>
+    <div class="row"><span>Address</span><span id="sHome">–</span></div>
+    <div class="row"><span>First ride</span><span id="sDate">–</span></div>
+    <div class="row"><span>Children</span><span id="sKids">–</span></div>
+    <div class="row"><span>Rides</span><span id="sRides">–</span></div>
+    <div class="row"><span>Times</span><span id="sTimes">–</span></div>
+    <div class="row tot"><span>Total</span><span id="sTot">–</span></div>
+  </aside>
+</div>
+
+<div id="foot"></div>
+<script src="assets/app.js"></script>
+<script>
+(() => {
+  const TRIPS = { s2h: "School → Home", h2s: "Home → School", rt: "Round trip" };
+  const SLOTS = { h2s: ["7:30 AM", "7:45 AM", "8:00 AM", "8:15 AM"], s2h: ["3:15 PM", "3:30 PM", "3:45 PM", "4:00 PM"] };
+  const PRICE = 13, MONTH = 465;
+  const st = { trip: "s2h", pick: {}, step: 1 };
+  const p = new URLSearchParams(location.search);
+
+  // init fields
+  const sch = $("#school");
+  CONFIG.schools.forEach((s) => sch.insertAdjacentHTML("beforeend", `<option>${esc(s)}</option>`));
+  const today = new Date(), tm = new Date(); tm.setDate(today.getDate() + 1);
+  $("#date").min = today.toISOString().slice(0, 10);
+  $("#date").value = p.get("date") || tm.toISOString().slice(0, 10);
+  if (p.get("school") && CONFIG.schools.includes(p.get("school"))) sch.value = p.get("school");
+  if (p.get("home")) $("#home").value = p.get("home");
+  if (p.get("kids")) $("#kids").value = p.get("kids") === "2" ? "2" : "1";
+  const u = currentUser();
+  if (u) { $("#pName").value = u.name; $("#pEmail").value = u.email; } else $("#loginNote").classList.remove("hidden");
+
+  function setTrip(t) { st.trip = t; st.pick = {}; $$("#tripTabs .tab").forEach((b) => b.classList.toggle("on", b.dataset.trip === t)); sum(); }
+  $$("#tripTabs .tab").forEach((b) => (b.onclick = () => setTrip(b.dataset.trip)));
+  ["school", "home", "date", "kids", "repeat"].forEach((id) => $("#" + id).addEventListener("input", sum));
+  $$("[name=plan]").forEach((r) => (r.onchange = sum));
+
+  const legsFor = () => (st.trip === "rt" ? ["h2s", "s2h"] : [st.trip]);
+  const kids = () => +$("#kids").value, reps = () => +$("#repeat").value;
+  const rides = () => legsFor().length * reps();
+  const plan = () => $("[name=plan]:checked").value;
+  const total = () => (plan() === "month" ? MONTH * kids() : PRICE * kids() * rides());
+  const fmtDate = (v) => (v ? new Date(v + "T12:00").toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" }) : "–");
+
+  function sum() {
+    $("#sTrip").textContent = TRIPS[st.trip];
+    $("#sSchool").textContent = sch.value.replace(" (demo)", "");
+    $("#sHome").textContent = $("#home").value || "–";
+    $("#sDate").textContent = fmtDate($("#date").value);
+    $("#sKids").textContent = kids();
+    $("#sRides").textContent = rides() + (reps() > 1 ? ` (${reps()} days)` : "");
+    $("#sTimes").textContent = legsFor().map((l) => st.pick[l] || "–").join(" · ");
+    $("#sTot").textContent = "$" + total().toLocaleString() + (plan() === "month" ? "/mo" : "");
+  }
+
+  function go(n) {
+    st.step = n;
+    [1, 2, 3, 4, 5].forEach((i) => $("#s" + i).classList.toggle("hidden", i !== n));
+    $$("#stepper li").forEach((li, i) => { li.className = i + 1 < n ? "done" : i + 1 === n ? "on" : ""; });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  $$("[data-back]").forEach((b) => (b.onclick = () => go(+b.dataset.back)));
+
+  // seats left: deterministic per date + slot so the demo looks stable
+  const seats = (date, slot) => { let h = 0; for (const c of date + slot) h = (h * 31 + c.charCodeAt(0)) % 997; return h % 7 === 0 ? 0 : 1 + (h % 4); };
+
+  $("#to2").onclick = () => {
+    let ok = true;
+    $("#e-home").textContent = $("#home").value.trim().length < 5 ? "Please enter the full address." : "";
+    $("#e-date").textContent = !$("#date").value ? "Please choose a date." : "";
+    if ($("#e-home").textContent || $("#e-date").textContent) ok = false;
+    if (!ok) return;
+    $("#s2sub").textContent = `${fmtDate($("#date").value)} · ${sch.value.replace(" (demo)", "")} · ${kids()} ${kids() > 1 ? "children" : "child"}`;
+    $("#legs").innerHTML = legsFor().map((l) => `
+      <div class="leg"><span class="tag">${l === "h2s" ? "Morning" : "Afternoon"}</span>${TRIPS[l]}</div>
+      <div class="slots">${SLOTS[l].map((t) => {
+        const s = seats($("#date").value, l + t), full = s < kids();
+        const mins = l === "h2s" ? 9 : 11;
+        return `<button type="button" class="slot${full ? " full" : ""}${st.pick[l] === t ? " sel" : ""}" data-leg="${l}" data-t="${t}" ${full ? "disabled" : ""}>
+          <span class="t">${t}</span>
+          <span class="r">${l === "h2s" ? "Home" : "School"} → ${l === "h2s" ? "School" : "Home"}<br>≈ ${mins} min · live GPS and video</span>
+          <span class="seats">${full ? "Full" : s + " pod seat" + (s > 1 ? "s" : "") + " left"}</span>
+          <span class="p">$${PRICE * kids()}</span></button>`; }).join("")}</div>`).join("");
+    $$(".slot:not(.full)").forEach((b) => (b.onclick = () => {
+      st.pick[b.dataset.leg] = b.dataset.t;
+      $$(`.slot[data-leg=${b.dataset.leg}]`).forEach((x) => x.classList.toggle("sel", x === b));
+      $("#to3").disabled = !legsFor().every((l) => st.pick[l]); sum();
+    }));
+    $("#to3").disabled = !legsFor().every((l) => st.pick[l]);
+    go(2);
+  };
+
+  $("#to3").onclick = () => {
+    $("#riders").innerHTML = Array.from({ length: kids() }, (_, i) => `
+      <h3>Child ${kids() > 1 ? i + 1 : ""}</h3>
+      <div class="grid3">
+        <div><label class="f" for="kf${i}">First name</label><input class="in" id="kf${i}"></div>
+        <div><label class="f" for="kl${i}">Last name</label><input class="in" id="kl${i}"></div>
+        <div><label class="f" for="ka${i}">Age</label><select class="in" id="ka${i}">${[6,7,8,9,10,11,12].map((a) => `<option>${a}</option>`).join("")}</select></div>
+      </div>
+      <div><label class="f" for="kn${i}">Notes for the remote operator (optional)</label><input class="in" id="kn${i}" placeholder="e.g. booster seat, gets anxious in the rain"></div>`).join("");
+    go(3);
+  };
+
+  $("#to4").onclick = () => {
+    const need = [...Array.from({ length: kids() }, (_, i) => ["#kf" + i, "#kl" + i]).flat(), "#pName", "#pEmail", "#pPhone", "#cName"];
+    const miss = need.filter((s) => !$(s).value.trim());
+    let msg = "";
+    if (miss.length) msg = "Please fill in all required fields.";
+    else if (!/^\S+@\S+\.\S+$/.test($("#pEmail").value)) msg = "Please enter a valid email.";
+    else if (!/^\d{4}$/.test($("#cPin").value)) msg = "The handover PIN must be 4 digits.";
+    else if (!$("#agree").checked) msg = "Please confirm the handover rules.";
+    $("#e3").textContent = msg;
+    need.forEach((s) => ($(s).style.borderColor = miss.includes(s) ? "var(--red)" : ""));
+    if (msg) return;
+    const names = Array.from({ length: kids() }, (_, i) => `${$("#kf" + i).value} ${$("#kl" + i).value} (age ${$("#ka" + i).value})`);
+    $("#review").innerHTML = `
+      <div class="note"><b>${TRIPS[st.trip]}</b> · ${esc(sch.value.replace(" (demo)", ""))} ⇄ ${esc($("#home").value)}<br>
+      ${fmtDate($("#date").value)}${reps() > 1 ? `, then every school day for ${reps() === 5 ? "1 week" : "4 weeks"}` : ""} · ${legsFor().map((l) => TRIPS[l] + " at " + st.pick[l]).join(" · ")}</div>
+      <div class="note"><b>Riders:</b> ${names.map(esc).join(", ")}<br>
+      <b>Handover to:</b> ${esc($("#cName").value)} (${esc($("#cRel").value)}), PIN ••••${$("#bName").value ? `<br><b>Backup:</b> ${esc($("#bName").value)}` : ""}</div>`;
+    st.names = names; sum(); go(4);
+  };
+
+  $("#confirm").onclick = () => {
+    const ref = "DF-" + Math.random().toString(36).slice(2, 8).toUpperCase();
+    const trips = store.get("df_trips", []);
+    trips.unshift({
+      ref, created: new Date().toISOString(), trip: TRIPS[st.trip], school: sch.value.replace(" (demo)", ""), home: $("#home").value,
+      date: $("#date").value, repeat: reps(), times: legsFor().map((l) => TRIPS[l] + " " + st.pick[l]), riders: st.names,
+      caregiver: $("#cName").value, parent: $("#pName").value, email: $("#pEmail").value, lastName: $("#kl0").value.trim().toLowerCase(),
+      total: $("#sTot").textContent, status: "Confirmed", owner: currentUser()?.email || null,
+    });
+    store.set("df_trips", trips);
+    $("#refOut").textContent = ref; $("#mailOut").textContent = $("#pEmail").value;
+    $$("#stepper li").forEach((li) => (li.className = "done"));
+    [1, 2, 3, 4].forEach((i) => $("#s" + i).classList.add("hidden")); $("#s5").classList.remove("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+  setTrip(TRIPS[p.get("trip")] ? p.get("trip") : "s2h");
+})();
+</script>
+</body>
+</html>

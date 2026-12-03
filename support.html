@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer care · Dragonfly</title>
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="support" data-chat="1">
+<div id="nav"></div>
+<div class="phead"><div class="wrap"><h1>Customer care</h1><p>How can we help? We're here for parents, caregivers and schools.</p></div></div>
+
+<section style="padding:40px 0 20px">
+  <div class="wrap">
+    <div class="urgent"><div style="font-size:34px">🚨</div>
+      <div><b>Safety emergency?</b> If anyone is in danger, call <b>911</b> first. Then call our 24/7 safety operations line at <a data-phone></a>.
+      Every ride is watched by a remote operator who can stop the pod and talk to your child.</div></div>
+
+    <div class="help">
+      <a class="hcard" href="#manage"><div class="ic">🎫</div><h3>Manage a booking</h3><p>Find, change or cancel a ride with your reference number.</p></a>
+      <a class="hcard" href="book.html"><div class="ic">🗓️</div><h3>Book a ride</h3><p>School → Home, Home → School or a round trip.</p></a>
+      <a class="hcard" href="#faq"><div class="ic">🔐</div><h3>Handover and safety</h3><p>PINs, backup caregivers and what happens if no one is home.</p></a>
+      <a class="hcard" href="#faq"><div class="ic">💳</div><h3>Billing and refunds</h3><p>Per-trip pricing, the monthly plan and cancellations.</p></a>
+      <a class="hcard" href="#account"><div class="ic">👤</div><h3>Account and login</h3><p>Password resets, adding children and caregivers.</p></a>
+      <a class="hcard" href="#contact"><div class="ic">🧸</div><h3>Lost and found</h3><p>Left a backpack or lunchbox in the pod? Tell us.</p></a>
+    </div>
+  </div>
+</section>
+
+<section id="manage" style="padding:40px 0">
+  <div class="wrap">
+    <h2>Manage a booking</h2>
+    <p class="lead">Enter your booking reference and your child's last name, just like checking in for a flight.</p>
+    <form class="panel" id="fm" style="margin-top:20px;max-width:760px">
+      <div class="grid3" style="align-items:end">
+        <div><label class="f" for="mref">Booking reference</label><input class="in" id="mref" placeholder="DF-XXXXXX" required></div>
+        <div><label class="f" for="mlast">Child's last name</label><input class="in" id="mlast" required></div>
+        <button class="btn btn-blue">Find booking</button>
+      </div>
+      <div id="mout" style="margin-top:14px"></div>
+    </form>
+  </div>
+</section>
+
+<section class="alt" id="faq">
+  <div class="wrap">
+    <h2>Help topics</h2>
+    <div class="faq">
+      <details><summary>How do I book a ride?</summary><p>Choose <b>Book a ride</b>, pick School → Home, Home → School or a round trip, select your school, address and date, then choose a time slot. Add your child and the caregiver who will meet the pod, review, and confirm.</p></details>
+      <details><summary>How does the handover PIN work?</summary><p>When the pod arrives, the waiting caregiver enters the 4-digit PIN (or scans the QR code in the app). The doors open only after verification, and you get a notification the moment your child is handed over.</p></details>
+      <details><summary>What if nobody is home?</summary><p>Your child stays safely inside the locked pod. You and the remote operator are alerted right away, and the pod follows your backup plan: your backup caregiver, or a return to school.</p></details>
+      <details><summary>Can I cancel or change a ride?</summary><p>Yes. Cancel from <a href="trips.html">My rides</a> or Manage a booking. Cancellations more than 2 hours before pickup are free.</p></details>
+      <details><summary>How much does it cost?</summary><p>About $13 per child per ride, or about $465 per child per month for every school day. Prices are planning targets while Dragonfly is in development.</p></details>
+      <details><summary>What happens in snow or bad weather?</summary><p>If conditions aren't safe, rides are paused and families are notified as early as possible so they can make other plans.</p></details>
+      <details id="account"><summary>I forgot my password</summary><p>Email customer care at <a data-mail="support"></a> from the address on your account and we'll help you reset it.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="padding:60px 0 80px">
+  <div class="wrap">
+    <div class="grid2" style="gap:32px;align-items:start">
+      <div>
+        <h2>Contact customer care</h2>
+        <p class="lead">Can't find what you need? Send us a message and we'll reply by email.</p>
+        <div class="note" style="margin-top:20px">📧 <a data-mail="support"></a><br>📞 <a data-phone></a> (24/7 safety line)<br>💬 Or use the chat button in the corner.</div>
+      </div>
+      <form class="panel" id="fc">
+        <div class="grid2">
+          <div><label class="f" for="cn">Your name</label><input class="in" id="cn" required></div>
+          <div><label class="f" for="ce">Email</label><input class="in" id="ce" type="email" required></div>
+        </div>
+        <div class="grid2" style="margin-top:12px">
+          <div><label class="f" for="ct">Topic</label><select class="in" id="ct"><option>Booking</option><option>Safety concern</option><option>Billing</option><option>Lost and found</option><option>Schools and partnerships</option><option>Other</option></select></div>
+          <div><label class="f" for="cr">Booking reference (optional)</label><input class="in" id="cr" placeholder="DF-XXXXXX"></div>
+        </div>
+        <label class="f" for="cm" style="margin-top:12px">Message</label><textarea class="in" id="cm" rows="5" required></textarea>
+        <button class="btn btn-blue" style="margin-top:14px">Send message</button>
+        <p class="fine">This opens your email app with the message ready to send.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<div id="foot"></div>
+<script src="assets/app.js"></script>
+<script>
+  $("#fm").onsubmit = e => {
+    e.preventDefault();
+    const ref = $("#mref").value.trim().toUpperCase(), last = $("#mlast").value.trim().toLowerCase();
+    const t = store.get("df_trips", []).find(x => x.ref === ref && x.lastName === last);
+    $("#mout").innerHTML = t
+      ? `<div class="note"><b>${esc(t.ref)}</b> · ${esc(t.status)} · ${esc(t.trip)} · ${new Date(t.date + "T12:00").toDateString()} · ${t.times.map(esc).join(" · ")}<br>
+         <a href="trips.html">Open in My rides</a> to track or cancel.</div>`
+      : `<div class="note warn">We couldn't find that booking. Check the reference and last name, or contact us below.</div>`;
+  };
+  $("#fc").onsubmit = e => {
+    e.preventDefault();
+    const body = `Name: ${$("#cn").value}\nEmail: ${$("#ce").value}\nBooking: ${$("#cr").value || "-"}\n\n${$("#cm").value}`;
+    location.href = `mailto:${CONFIG.emails.support}?subject=${encodeURIComponent("[Dragonfly] " + $("#ct").value)}&body=${encodeURIComponent(body)}`;
+  };
+</script>
+</body>
+</html>
