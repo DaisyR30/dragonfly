@@ -25,7 +25,7 @@ Safe, reliable, and affordable for your little ones.
 Open `assets/app.js`, edit the `CONFIG` block at the top (emails, phone, schools), commit. Every page updates.
 
 ## Add your own logo and pod
-Upload your files into `assets/` with the **same names** (`logo.svg`, `pod.svg`). If yours are PNGs, name them `logo.png` / `pod.png` and replace `logo.svg` / `pod.svg` with the new names in the HTML files and in `assets/app.js`.
+Upload your files into `assets/` with the **same names** (`logo.svg`, `pod.svg`). If yours are PNGs, name them `logo.png` / `pod.svg` and replace `logo.svg` / `pod.svg` with the new names in the HTML files and in `assets/app.js`.
 
 ## Note
 This is a demo front end. Logins and bookings are saved only in the visitor's own browser; no payment is taken and no ride is scheduled. A yellow banner on every page says so.
