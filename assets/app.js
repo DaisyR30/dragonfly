@@ -4,12 +4,12 @@
    ============================================================ */
 const CONFIG = {
   emails: {
-    parents:  "your.email@example.com",   // Parents and schools
-    partners: "your.email@example.com",   // Partners and mentors
-    general:  "your.email@example.com",   // General enquiries
-    support:  "your.email@example.com",   // Customer care
+    parents:  "dranawat@umich.edu",   // Parents and schools
+    partners: "dranawat@umich.edu",   // Partners and mentors
+    general:  "dranawat@umich.edu",   // General enquiries
+    support:  "dranawat@umich.edu",   // Customer care
   },
-  phone: "(000) 000-0000",                // Customer care phone (placeholder)
+  phone: "(312) 481-3265",                // Customer care phone (placeholder)
   schools: [                              // Demo schools shown in the booking form
     "Maple Grove Elementary (demo)",
     "Riverside Elementary (demo)",
