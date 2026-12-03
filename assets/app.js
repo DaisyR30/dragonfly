@@ -38,7 +38,7 @@ function renderChrome() {
   if (nav) nav.outerHTML = `
     <div class="demo">Demo website: Dragonfly is a concept in development. Bookings and logins are for demonstration only.</div>
     <nav class="top"><div class="wrap">
-      <a class="brand" href="index.html"><img src="assets/logo.svg" alt="">Dragonfly</a>
+      <a class="brand" href="index.html"><img src="assets/logo.png" alt="">Dragonfly</a>
       <ul id="menu">
         ${link("index.html#how", "How it works", "")}
         ${link("index.html#safety", "Safety", "")}
@@ -57,7 +57,7 @@ function renderChrome() {
   if (foot) foot.outerHTML = `
     <footer><div class="wrap">
       <div class="fgrid">
-        <div><a class="brand" href="index.html" style="display:flex"><img src="assets/logo.svg" alt="">Dragonfly</a>
+        <div><a class="brand" href="index.html" style="display:flex"><img src="assets/logo.png" alt="">Dragonfly</a>
           <p style="margin-top:8px">Safe, reliable, and affordable for your little ones.</p></div>
         <div><h4>Ride</h4><a href="book.html">Book a ride</a><a href="trips.html">My rides</a><a href="login.html">Log in / Sign up</a></div>
         <div><h4>Help</h4><a href="support.html">Customer care</a><a href="support.html#manage">Manage a booking</a><a href="support.html#faq">FAQ</a></div>
