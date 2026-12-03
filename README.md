@@ -19,7 +19,7 @@ Safe, reliable, and affordable for your little ones.
 1. On GitHub: **New repository** → name it `dragonfly` → **Public** → Create.
 2. **Add file → Upload files** → drag in everything from this folder, **including the `assets` folder** → Commit.
 3. **Settings → Pages** → Deploy from a branch → `main` / `(root)` → Save.
-4. Live in 1–2 minutes at `https://<your-username>.github.io/dragonfly/`.
+4. Live in 1–2 minutes at `https://daisyr30.github.io/dragonfly/`.
 
 ## Add your emails
 Open `assets/app.js`, edit the `CONFIG` block at the top (emails, phone, schools), commit. Every page updates.
