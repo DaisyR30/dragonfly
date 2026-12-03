@@ -1,222 +1,324 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dragonfly · Safe, reliable, and affordable for your little ones</title>
-<meta name="description" content="Dragonfly: a driverless, remotely supervised ride that takes children aged 6–12 between school and a verified caregiver.">
-<link rel="icon" href="assets/favicon.svg">
-<link rel="stylesheet" href="assets/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dragonfly · Safe, reliable, and affordable for your little ones</title>
+  <meta name="description"
+    content="Dragonfly: a driverless, remotely supervised ride that takes children aged 6–12 between school and a verified caregiver.">
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/style.css">
 </head>
+
 <body data-page="home">
-<div id="nav"></div>
+  <div id="nav"></div>
 
-<header class="hero" id="top">
-  <div class="wrap">
-    <div class="hero-grid">
-      <div>
-        <span class="pill">CONCEPT IN DEVELOPMENT · MICHIGAN</span>
-        <h1>Dragonfly</h1>
-        <p class="motto">Safe, reliable, and affordable for your little ones.</p>
-        <p class="sub">A driverless, remotely supervised ride that takes children aged 6–12 between school and a verified caregiver, built for walk zones where there is no school bus.</p>
-        <a class="btn btn-maize" href="book.html">Book a ride</a><a class="btn btn-ghost" href="#how">See how it works</a>
+  <header class="hero" id="top">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="pill">CONCEPT IN DEVELOPMENT · MICHIGAN</span>
+          <h1>Dragonfly</h1>
+          <p class="motto">Safe, reliable, and affordable for your little ones.</p>
+          <p class="sub">A driverless, remotely supervised ride that takes children aged 6–12 between school and a
+            verified caregiver, built for walk zones where there is no school bus.</p>
+          <a class="btn btn-maize" href="book.html">Book a ride</a><a class="btn btn-ghost" href="#how">See how it
+            works</a>
+        </div>
+        <div class="hero-logo"><img src="assets/pod_main.png" alt="Dragonfly pod></div>
       </div>
-      <div class="hero-logo"><img src="assets/logo.svg" alt="Dragonfly logo"></div>
-    </div>
 
-    <form class="quick" id="quick" action="book.html" method="get">
-      <div class="tabs" role="radiogroup" aria-label="Trip type">
-        <button type="button" class="tab on" data-trip="s2h">School → Home</button>
-        <button type="button" class="tab" data-trip="h2s">Home → School</button>
-        <button type="button" class="tab" data-trip="rt">Round trip</button>
-      </div>
-      <input type="hidden" name="trip" value="s2h">
-      <div class="qgrid">
-        <div><label class="f" for="q-school">School</label><select class="in" id="q-school" name="school"></select></div>
-        <div><label class="f" for="q-home">Home or drop-off address</label><input class="in" id="q-home" name="home" placeholder="Street address" required></div>
-        <div><label class="f" for="q-date">Date</label><input class="in" id="q-date" type="date" name="date" required></div>
-        <div><label class="f" for="q-kids">Children</label><select class="in" id="q-kids" name="kids"><option value="1">1 child</option><option value="2">2 children</option></select></div>
-        <button class="btn btn-blue">Find rides</button>
-      </div>
-    </form>
+      <form class=" quick" id="quick" action="book.html" method="get">
+          <div class="tabs" role="radiogroup" aria-label="Trip type">
+            <button type="button" class="tab on" data-trip="s2h">School → Home</button>
+            <button type="button" class="tab" data-trip="h2s">Home → School</button>
+            <button type="button" class="tab" data-trip="rt">Round trip</button>
+          </div>
+          <input type="hidden" name="trip" value="s2h">
+          <div class="qgrid">
+            <div><label class="f" for="q-school">School</label><select class="in" id="q-school" name="school"></select>
+            </div>
+            <div><label class="f" for="q-home">Home or drop-off address</label><input class="in" id="q-home" name="home"
+                placeholder="Street address" required></div>
+            <div><label class="f" for="q-date">Date</label><input class="in" id="q-date" type="date" name="date"
+                required>
+            </div>
+            <div><label class="f" for="q-kids">Children</label><select class="in" id="q-kids" name="kids">
+                <option value="1">1 child</option>
+                <option value="2">2 children</option>
+              </select></div>
+            <button class="btn btn-blue">Find rides</button>
+          </div>
+          </form>
 
-    <div class="map" role="img" aria-label="Animated map: a Dragonfly pod drives from school to home and back">
-      <svg viewBox="0 0 1110 150" preserveAspectRatio="none">
-        <g stroke="#1E4E86" stroke-width="12">
-          <line x1="20" y1="45" x2="1090" y2="45"/><line x1="20" y1="105" x2="1090" y2="105"/>
-          <line x1="230" y1="8" x2="230" y2="142"/><line x1="380" y1="8" x2="380" y2="142"/>
-          <line x1="520" y1="8" x2="520" y2="142"/><line x1="690" y1="8" x2="690" y2="142"/><line x1="860" y1="8" x2="860" y2="142"/>
-        </g>
-        <path d="M 70 45 L 520 45 L 520 105 L 1040 105" fill="none" stroke="#FFCB05" stroke-width="4" stroke-dasharray="14 10"/>
-        <g fill="#6F8FB8" font-size="22">
-          <text x="140" y="85">🌳</text><text x="295" y="85">🏠</text><text x="440" y="85">🌳</text>
-          <text x="600" y="85">🏠</text><text x="765" y="85">🌳</text><text x="950" y="85">🏠</text>
-        </g>
-        <circle cx="45" cy="45" r="28" fill="#2F65A7" stroke="#fff" stroke-width="2"/>
-        <text x="45" y="54" text-anchor="middle" font-size="26">🏫</text>
-        <text x="45" y="95" text-anchor="middle" fill="#fff" font-weight="700" font-size="15">School</text>
-        <circle cx="1062" cy="105" r="28" fill="#2E7D4F" stroke="#fff" stroke-width="2"/>
-        <text x="1062" y="114" text-anchor="middle" font-size="26">🏡</text>
-        <text x="1062" y="65" text-anchor="middle" fill="#fff" font-weight="700" font-size="15">Home</text>
-        <g class="pod"><image href="assets/pod.svg" x="-32" y="-22" width="64" height="43"/></g>
-      </svg>
-    </div>
-    <p class="map-note">School to home, and home to school. The pod only opens its doors for a verified adult.</p>
-  </div>
-</header>
+          <div class="map" role="img" aria-label="Animated map: a Dragonfly pod drives from school to home and back">
+            <svg viewBox="0 0 1110 150" preserveAspectRatio="none">
+              <g stroke="#1E4E86" stroke-width="12">
+                <line x1="20" y1="45" x2="1090" y2="45" />
+                <line x1="20" y1="105" x2="1090" y2="105" />
+                <line x1="230" y1="8" x2="230" y2="142" />
+                <line x1="380" y1="8" x2="380" y2="142" />
+                <line x1="520" y1="8" x2="520" y2="142" />
+                <line x1="690" y1="8" x2="690" y2="142" />
+                <line x1="860" y1="8" x2="860" y2="142" />
+              </g>
+              <path d="M 70 45 L 520 45 L 520 105 L 1040 105" fill="none" stroke="#FFCB05" stroke-width="4"
+                stroke-dasharray="14 10" />
+              <g fill="#6F8FB8" font-size="22">
+                <text x="140" y="85">🌳</text><text x="295" y="85">🏠</text><text x="440" y="85">🌳</text>
+                <text x="600" y="85">🏠</text><text x="765" y="85">🌳</text><text x="950" y="85">🏠</text>
+              </g>
+              <circle cx="45" cy="45" r="28" fill="#2F65A7" stroke="#fff" stroke-width="2" />
+              <text x="45" y="54" text-anchor="middle" font-size="26">🏫</text>
+              <text x="45" y="95" text-anchor="middle" fill="#fff" font-weight="700" font-size="15">School</text>
+              <circle cx="1062" cy="105" r="28" fill="#2E7D4F" stroke="#fff" stroke-width="2" />
+              <text x="1062" y="114" text-anchor="middle" font-size="26">🏡</text>
+              <text x="1062" y="65" text-anchor="middle" fill="#fff" font-weight="700" font-size="15">Home</text>
+              <g class="pod">
+                <image href="assets/pod.svg" x="-32" y="-22" width="64" height="43" />
+              </g>
+            </svg>
+          </div>
+          <p class="map-note">School to home, and home to school. The pod only opens its doors for a verified adult.</p>
+        </div>
+  </header>
 
-<section id="problem">
-  <div class="wrap reveal">
-    <p class="kicker">The 3 p.m. problem</p>
-    <h2>Too close for the bus. Too young to walk alone.</h2>
-    <p class="lead">School ends at 3:15. Many parents work until 5:00. Children who live inside a school's walk zone get no bus, so families are left choosing between lost wages, an expensive sitter, or a risky walk home.</p>
-    <div class="stats">
-      <div class="stat"><b>7.7M</b><span>US children are alone and unsupervised after school.<sup>1</sup></span></div>
-      <div class="stat"><b>51%</b><span>of school-age pedestrians killed in school-travel crashes were aged 5–10.<sup>2</sup></span></div>
-      <div class="stat"><b>71%</b><span>of school districts report a shortage of bus drivers.<sup>3</sup></span></div>
-    </div>
-  </div>
-</section>
-
-<section class="alt" id="how">
-  <div class="wrap reveal">
-    <p class="kicker">How it works</p>
-    <h2>One safe ride, five simple steps</h2>
-    <p class="lead">A small two-seat electric pod drives itself on pre-mapped walk-zone routes while a trained operator watches remotely.</p>
-    <div class="steps">
-      <div class="step"><div class="ic">📱</div><h3>Book</h3><p>Parents schedule rides and register trusted caregivers in the app.</p></div>
-      <div class="step"><div class="ic">🏫</div><h3>Board at school</h3><p>School staff and the app confirm the right child boards the right pod.</p></div>
-      <div class="step"><div class="ic">🛣️</div><h3>Ride, supervised</h3><p>The pod follows a mapped route. Parents watch live GPS and video.</p></div>
-      <div class="step"><div class="ic">🔐</div><h3>Verified handover</h3><p>Doors open only after the waiting caregiver is verified.</p></div>
-      <div class="step"><div class="ic">✅</div><h3>Arrival confirmed</h3><p>Parents get a notification the moment their child is handed over.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="promise">
-  <div class="wrap reveal">
-    <p class="kicker">Our promise</p>
-    <h2>Safe. Reliable. Affordable.</h2>
-    <div class="pillars">
-      <div class="pillar">
-        <div class="badge">🛡️</div>
-        <h3>Safe</h3>
-        <ul class="ticks">
-          <li>Doors open only for a verified caregiver</li>
-          <li>Live video, GPS and two-way audio</li>
-          <li>Backup braking and steering bring the pod to a safe stop</li>
-          <li>Child never left alone at the curb</li>
-        </ul>
-      </div>
-      <div class="pillar">
-        <div class="badge">⏱️</div>
-        <h3>Reliable</h3>
-        <ul class="ticks">
-          <li>Same route, same time, every school day</li>
-          <li>No drivers to call in sick</li>
-          <li>Remote operators on duty for every ride</li>
-          <li>Backup plan if no one is home</li>
-        </ul>
-      </div>
-      <div class="pillar">
-        <div class="badge">💛</div>
-        <h3>Affordable</h3>
-        <ul class="ticks">
-          <li>About $465 a month, roughly $13 a trip</li>
-          <li>Less than the wages parents lose leaving work early</li>
-          <li>About one-third of the cost of a sitter</li>
-          <li>Employer and district cost-sharing planned</li>
-        </ul>
+  <section id="problem">
+    <div class="wrap reveal">
+      <p class="kicker">The 3 p.m. problem</p>
+      <h2>Too close for the bus. Too young to walk alone.</h2>
+      <p class="lead">School ends at 3:15. Many parents work until 5:00. Children who live inside a school's walk zone
+        get no bus, so families are left choosing between lost wages, an expensive sitter, or a risky walk home.</p>
+      <div class="stats">
+        <div class="stat"><b>7.7M</b><span>US children are alone and unsupervised after school.<sup>1</sup></span></div>
+        <div class="stat"><b>51%</b><span>of school-age pedestrians killed in school-travel crashes were aged
+            5–10.<sup>2</sup></span></div>
+        <div class="stat"><b>71%</b><span>of school districts report a shortage of bus drivers.<sup>3</sup></span></div>
       </div>
     </div>
+  </section>
 
-    <h3 style="margin-top:60px;font-size:24px">What families pay each month today</h3>
-    <div class="bars" >
-      <div class="bar us"><span class="name">Dragonfly (target)</span><div class="track"><div class="fill" data-w="32.7"></div></div><span class="val">≈ $465</span></div>
-      <div class="bar"><span class="name">Parent leaves work early</span><div class="track"><div class="fill" data-w="44.2"></div></div><span class="val">≈ $627</span></div>
-      <div class="bar"><span class="name">After-school sitter</span><div class="track"><div class="fill" data-w="100"></div></div><span class="val">≈ $1,420</span></div>
+  <section class="alt" id="how">
+    <div class="wrap reveal">
+      <p class="kicker">How it works</p>
+      <h2>One safe ride, five simple steps</h2>
+      <p class="lead">A small two-seat electric pod drives itself on pre-mapped walk-zone routes while a trained
+        operator watches remotely.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="ic">📱</div>
+          <h3>Book</h3>
+          <p>Parents schedule rides and register trusted caregivers in the app.</p>
+        </div>
+        <div class="step">
+          <div class="ic">🏫</div>
+          <h3>Board at school</h3>
+          <p>School staff and the app confirm the right child boards the right pod.</p>
+        </div>
+        <div class="step">
+          <div class="ic">🛣️</div>
+          <h3>Ride, supervised</h3>
+          <p>The pod follows a mapped route. Parents watch live GPS and video.</p>
+        </div>
+        <div class="step">
+          <div class="ic">🔐</div>
+          <h3>Verified handover</h3>
+          <p>Doors open only after the waiting caregiver is verified.</p>
+        </div>
+        <div class="step">
+          <div class="ic">✅</div>
+          <h3>Arrival confirmed</h3>
+          <p>Parents get a notification the moment their child is handed over.</p>
+        </div>
+      </div>
     </div>
-    <p class="fine">Lost wages: 1.5 hours a day at Michigan's median wage of $23.22/hour. Sitter: Care.com 2026 Cost of Care Report ($328/week). Dragonfly price is a planning target and may change.</p>
-  </div>
-</section>
+  </section>
 
-<section class="band" id="safety">
-  <div class="wrap reveal">
-    <p class="kicker" style="color:var(--maize)">Safety first</p>
-    <h2>Engineered to automotive safety standards</h2>
-    <p class="lead">Every feature starts from a hazard analysis. No child rides until the pod has passed every stage of testing.</p>
-    <div class="chips">
-      <span class="chip"><b>ISO 26262</b> functional safety</span>
-      <span class="chip"><b>ISO 21448</b> SOTIF</span>
-      <span class="chip"><b>ISO/SAE 21434</b> cybersecurity</span>
-      <span class="chip"><b>UL 4600</b> autonomy safety case</span>
-      <span class="chip"><b>60+</b> verification tests</span>
-      <span class="chip"><b>14</b> validation tests</span>
-    </div>
-    <div class="phases">
-      <div class="phase"><strong>Design review</strong>Requirements traced from use case to test</div>
-      <div class="phase"><strong>Simulation</strong>Thousands of virtual school runs</div>
-      <div class="phase"><strong>Hardware-in-the-loop</strong>Fault injection on real controllers</div>
-      <div class="phase"><strong>Test track</strong>Closed-course scenarios</div>
-      <div class="phase"><strong>On-road</strong>Safety driver on board, no children</div>
-      <div class="phase"><strong>Family pilot</strong>Small, supervised launch</div>
-    </div>
-  </div>
-</section>
+  <section id="promise">
+    <div class="wrap reveal">
+      <p class="kicker">Our promise</p>
+      <h2>Safe. Reliable. Affordable.</h2>
+      <div class="pillars">
+        <div class="pillar">
+          <div class="badge">🛡️</div>
+          <h3>Safe</h3>
+          <ul class="ticks">
+            <li>Doors open only for a verified caregiver</li>
+            <li>Live video, GPS and two-way audio</li>
+            <li>Backup braking and steering bring the pod to a safe stop</li>
+            <li>Child never left alone at the curb</li>
+          </ul>
+        </div>
+        <div class="pillar">
+          <div class="badge">⏱️</div>
+          <h3>Reliable</h3>
+          <ul class="ticks">
+            <li>Same route, same time, every school day</li>
+            <li>No drivers to call in sick</li>
+            <li>Remote operators on duty for every ride</li>
+            <li>Backup plan if no one is home</li>
+          </ul>
+        </div>
+        <div class="pillar">
+          <div class="badge">💛</div>
+          <h3>Affordable</h3>
+          <ul class="ticks">
+            <li>About $465 a month, roughly $13 a trip</li>
+            <li>Less than the wages parents lose leaving work early</li>
+            <li>About one-third of the cost of a sitter</li>
+            <li>Employer and district cost-sharing planned</li>
+          </ul>
+        </div>
+      </div>
 
-<section id="roadmap">
-  <div class="wrap reveal">
-    <p class="kicker">Roadmap</p>
-    <h2>Where we are going</h2>
-    <div class="road">
-      <div class="mile"><span class="yr">TODAY</span><h3>Concept</h3><p>Use cases, requirements, hazard analysis and test plan complete.</p></div>
-      <div class="mile"><span class="yr">2027–2028</span><h3>Build and test</h3><p>First prototype, simulation, test-track and on-road testing.</p></div>
-      <div class="mile"><span class="yr">2029</span><h3>Michigan pilot</h3><p>A small fleet serving walk-zone families with partner schools.</p></div>
-      <div class="mile"><span class="yr">2030+</span><h3>Grow</h3><p>More schools, more cities, lower prices through shared rides.</p></div>
+      <h3 style="margin-top:60px;font-size:24px">What families pay each month today</h3>
+      <div class="bars">
+        <div class="bar us"><span class="name">Dragonfly (target)</span>
+          <div class="track">
+            <div class="fill" data-w="32.7"></div>
+          </div><span class="val">≈ $465</span>
+        </div>
+        <div class="bar"><span class="name">Parent leaves work early</span>
+          <div class="track">
+            <div class="fill" data-w="44.2"></div>
+          </div><span class="val">≈ $627</span>
+        </div>
+        <div class="bar"><span class="name">After-school sitter</span>
+          <div class="track">
+            <div class="fill" data-w="100"></div>
+          </div><span class="val">≈ $1,420</span>
+        </div>
+      </div>
+      <p class="fine">Lost wages: 1.5 hours a day at Michigan's median wage of $23.22/hour. Sitter: Care.com 2026 Cost
+        of Care Report ($328/week). Dragonfly price is a planning target and may change.</p>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="alt" id="faq">
-  <div class="wrap reveal">
-    <p class="kicker">Questions parents ask</p>
-    <h2>Frequently asked questions</h2>
-    <div class="faq">
-      <details><summary>Who can ride Dragonfly?</summary><p>Children aged 6–12 who live inside a school's walk zone, travelling between school and a home or other address their parent has authorized.</p></details>
-      <details><summary>Is there an adult on board?</summary><p>No. A trained operator watches every ride remotely, can talk with your child through two-way audio, and can bring the pod to a safe stop at any time. You can watch live video and GPS too.</p></details>
-      <details><summary>What if nobody is home when my child arrives?</summary><p>The doors stay locked and your child stays safe inside. You and the operator are alerted, and the pod follows your backup plan: a second authorized adult, or a return to school.</p></details>
-      <details><summary>What happens in snow or bad weather?</summary><p>The pod checks conditions before and during every ride. If conditions are outside what it can handle safely, service pauses and families are notified early.</p></details>
-      <details><summary>Who can see my child's video and location?</summary><p>Only you and the safety operators on duty. Data is encrypted and kept only as long as needed, following children's privacy law.</p></details>
-      <details><summary>Can I ride Dragonfly today?</summary><p>Not yet. Dragonfly is in development, with a Michigan pilot planned. Reach out below if you would like to join the pilot waitlist or partner with us.</p></details>
+  <section class="band" id="safety">
+    <div class="wrap reveal">
+      <p class="kicker" style="color:var(--maize)">Safety first</p>
+      <h2>Engineered to automotive safety standards</h2>
+      <p class="lead">Every feature starts from a hazard analysis. No child rides until the pod has passed every stage
+        of testing.</p>
+      <div class="chips">
+        <span class="chip"><b>ISO 26262</b> functional safety</span>
+        <span class="chip"><b>ISO 21448</b> SOTIF</span>
+        <span class="chip"><b>ISO/SAE 21434</b> cybersecurity</span>
+        <span class="chip"><b>UL 4600</b> autonomy safety case</span>
+        <span class="chip"><b>60+</b> verification tests</span>
+        <span class="chip"><b>14</b> validation tests</span>
+      </div>
+      <div class="phases">
+        <div class="phase"><strong>Design review</strong>Requirements traced from use case to test</div>
+        <div class="phase"><strong>Simulation</strong>Thousands of virtual school runs</div>
+        <div class="phase"><strong>Hardware-in-the-loop</strong>Fault injection on real controllers</div>
+        <div class="phase"><strong>Test track</strong>Closed-course scenarios</div>
+        <div class="phase"><strong>On-road</strong>Safety driver on board, no children</div>
+        <div class="phase"><strong>Family pilot</strong>Small, supervised launch</div>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-
-<section class="contact" id="contact">
-  <div class="wrap reveal">
-    <p class="kicker" style="color:var(--maize)">Get in touch</p>
-    <h2>Reach out to us</h2>
-    <p class="lead">Parents, schools, mentors and partners: we would love to hear from you.</p>
-    <div class="cards3">
-      <div class="gcard"><div class="ic">👨‍👩‍👧</div><h3>Parents and schools</h3><a data-mail="parents"></a></div>
-      <div class="gcard"><div class="ic">🤝</div><h3>Partners and mentors</h3><a data-mail="partners"></a></div>
-      <div class="gcard"><div class="ic">✉️</div><h3>General enquiries</h3><a data-mail="general"></a></div>
+  <section id="roadmap">
+    <div class="wrap reveal">
+      <p class="kicker">Roadmap</p>
+      <h2>Where we are going</h2>
+      <div class="road">
+        <div class="mile"><span class="yr">TODAY</span>
+          <h3>Concept</h3>
+          <p>Use cases, requirements, hazard analysis and test plan complete.</p>
+        </div>
+        <div class="mile"><span class="yr">2027–2028</span>
+          <h3>Build and test</h3>
+          <p>First prototype, simulation, test-track and on-road testing.</p>
+        </div>
+        <div class="mile"><span class="yr">2029</span>
+          <h3>Michigan pilot</h3>
+          <p>A small fleet serving walk-zone families with partner schools.</p>
+        </div>
+        <div class="mile"><span class="yr">2030+</span>
+          <h3>Grow</h3>
+          <p>More schools, more cities, lower prices through shared rides.</p>
+        </div>
+      </div>
     </div>
-  </div>
-</section>
-<div id="foot"></div>
-<script src="assets/app.js"></script>
-<script>
-  // quick booking widget
-  const qs = document.getElementById("q-school");
-  CONFIG.schools.forEach(s => qs.insertAdjacentHTML("beforeend", `<option>${s}</option>`));
-  const d = document.getElementById("q-date"); const t = new Date(); t.setDate(t.getDate() + 1);
-  d.min = new Date().toISOString().slice(0, 10); d.value = t.toISOString().slice(0, 10);
-  document.querySelectorAll("#quick .tab").forEach(b => b.onclick = () => {
-    document.querySelectorAll("#quick .tab").forEach(x => x.classList.toggle("on", x === b));
-    document.querySelector("#quick [name=trip]").value = b.dataset.trip;
-  });
-</script>
+  </section>
+
+  <section class="alt" id="faq">
+    <div class="wrap reveal">
+      <p class="kicker">Questions parents ask</p>
+      <h2>Frequently asked questions</h2>
+      <div class="faq">
+        <details>
+          <summary>Who can ride Dragonfly?</summary>
+          <p>Children aged 6–12 who live inside a school's walk zone, travelling between school and a home or other
+            address their parent has authorized.</p>
+        </details>
+        <details>
+          <summary>Is there an adult on board?</summary>
+          <p>No. A trained operator watches every ride remotely, can talk with your child through two-way audio, and can
+            bring the pod to a safe stop at any time. You can watch live video and GPS too.</p>
+        </details>
+        <details>
+          <summary>What if nobody is home when my child arrives?</summary>
+          <p>The doors stay locked and your child stays safe inside. You and the operator are alerted, and the pod
+            follows your backup plan: a second authorized adult, or a return to school.</p>
+        </details>
+        <details>
+          <summary>What happens in snow or bad weather?</summary>
+          <p>The pod checks conditions before and during every ride. If conditions are outside what it can handle
+            safely, service pauses and families are notified early.</p>
+        </details>
+        <details>
+          <summary>Who can see my child's video and location?</summary>
+          <p>Only you and the safety operators on duty. Data is encrypted and kept only as long as needed, following
+            children's privacy law.</p>
+        </details>
+        <details>
+          <summary>Can I ride Dragonfly today?</summary>
+          <p>Not yet. Dragonfly is in development, with a Michigan pilot planned. Reach out below if you would like to
+            join the pilot waitlist or partner with us.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="contact" id="contact">
+    <div class="wrap reveal">
+      <p class="kicker" style="color:var(--maize)">Get in touch</p>
+      <h2>Reach out to us</h2>
+      <p class="lead">Parents, schools, mentors and partners: we would love to hear from you.</p>
+      <div class="cards3">
+        <div class="gcard">
+          <div class="ic">👨‍👩‍👧</div>
+          <h3>Parents and schools</h3><a data-mail="parents"></a>
+        </div>
+        <div class="gcard">
+          <div class="ic">🤝</div>
+          <h3>Partners and mentors</h3><a data-mail="partners"></a>
+        </div>
+        <div class="gcard">
+          <div class="ic">✉️</div>
+          <h3>General enquiries</h3><a data-mail="general"></a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div id="foot"></div>
+  <script src="assets/app.js"></script>
+  <script>
+    // quick booking widget
+    const qs = document.getElementById("q-school");
+    CONFIG.schools.forEach(s => qs.insertAdjacentHTML("beforeend", `<option>${s}</option>`));
+    const d = document.getElementById("q-date"); const t = new Date(); t.setDate(t.getDate() + 1);
+    d.min = new Date().toISOString().slice(0, 10); d.value = t.toISOString().slice(0, 10);
+    document.querySelectorAll("#quick .tab").forEach(b => b.onclick = () => {
+      document.querySelectorAll("#quick .tab").forEach(x => x.classList.toggle("on", x === b));
+      document.querySelector("#quick [name=trip]").value = b.dataset.trip;
+    });
+  </script>
 </body>
+
 </html>
